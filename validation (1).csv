@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input: 16 supplied rows of practice-data.csv,16/16 rows match; exhaustive check 0 mismatches; RESULT: PASS,csv_pass=16 csv_fail=0 exhaustive_fail=0; RESULT: PASS,PASS,results/log_practice.txt; results/observed_practice.csv
+T02,Missing or empty input (SYNTHETIC S01 input_a empty; S03 enable empty),Output must not be a definite 1 (hardware has no x; simulation shows x),S01 out=x; S03 out=x (not 1); S02 (reset=1 with enable empty) out=0; RESULT: PASS,PASS,results/log_synthetic.txt
+T03,Constraint violation: reset=1 with enable=a=b=1 (T16; also SYNTHETIC S02),Output 0 (reset dominates),T16 out=0; S02 out=0,PASS,results/log_practice.txt; results/log_synthetic.txt
+T04,Mismatch detection: SYNTHETIC rows with deliberately wrong expected_output (B01 B02),Testbench must report FAIL for both rows and flag the data,B01 FAIL; B02 FAIL; data_check_fail=2; RESULT: FAIL (the intended outcome),PASS (testbench correctly reports the failure),results/log_bad_expected.txt
+T05,Fault sensitivity: 5 deliberately faulty DUT variants (reset ignored; stuck-at-0; OR for AND; reset polarity inverted; enable ignored),Every mutant must produce RESULT: FAIL,5/5 reported RESULT: FAIL (1 to 2 mismatches each),PASS,results/log_mutants.txt
